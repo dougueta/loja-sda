@@ -128,7 +128,8 @@ dialog.md::backdrop{background:rgba(36,22,13,.45);backdrop-filter:blur(3px)}
 .reghead{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:0 14px 0 12px;font-size:13px;color:var(--muted)}
 .addrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .addrow .btn{flex:1 1 200px}
-.toast{min-height:22px;font-size:14px;color:var(--leaf);font-weight:700}
+.toast:not(:empty){margin-top:14px}
+.toast{font-size:14px;line-height:1.45;color:var(--leaf);font-weight:700}
 .comanda{position:sticky;top:16px;background:var(--paper);color:var(--paper-ink);border-radius:6px 6px 0 0;border-top:6px solid var(--green);padding:22px clamp(16px,2vw,24px) 26px;box-shadow:0 12px 30px rgba(36,22,13,.12);--m:radial-gradient(circle at 8px 0,transparent 8px,var(--paper) 8.5px);}
 .comanda::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 8px 12px,transparent 8px,var(--paper) 8.5px) 0 0/16px 12px repeat-x}
 .comanda h2{color:var(--leaf);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -155,9 +156,12 @@ form.contato{display:grid;gap:12px;margin-top:14px}
 .f textarea{min-height:64px;resize:vertical}
 .f.bad input{border-color:#c0331e}
 .f .e{color:#b02a17;font-size:13px;font-weight:600;min-height:0}
+.f .e:not(:empty){margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .note{font-size:13px;color:#6b6250;margin:2px 0 0}
-.err{color:#b02a17;font-weight:700;font-size:14px}
+.err{color:#b02a17;font-weight:700;font-size:14px;line-height:1.45}
+.err:not(:empty){margin-top:10px}
+form.contato .err:not(:empty){margin-top:0}
 .bar{display:none}
 .pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .pay .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,30px)}
