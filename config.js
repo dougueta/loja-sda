@@ -1,2 +1,2 @@
 // Link do Apps Script (Implantar > Gerenciar implantações)
-window.SDA_API = 'https://script.google.com/macros/s/AKfycbx1uj8q4o5RvpyA6uLW8UsLbGQ15f3R2SzYnIeTVQcRKYLoXTFW1Xaf3T_p5MS4lrdc/exec';
+window.SDA_API = 'https://script.google.com/macros/s/AKfycbwyYjU9frVaFPSLoU6abTVeXji4Zn0lvZxNzpaGtiYjWWjf8X_UoB8d5eMsUeCsdgO_/exec';
