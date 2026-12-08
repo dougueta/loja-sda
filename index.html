@@ -42,10 +42,12 @@ p{margin:0 0 10px}
 .demo{background:#3a2a0c;color:#ffe6a6;font-size:14px;text-align:center;padding:8px 16px}
 .shop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .builder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
-.stage{position:relative;border-radius:14px;background:radial-gradient(120% 80% at 50% 20%,#21502a 0%,#11291a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px 12px;min-height:340px}
+.stage{position:sticky;top:16px;align-self:start;border-radius:14px;background:radial-gradient(120% 80% at 50% 20%,#21502a 0%,#11291a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px 12px;min-height:340px}
 .stage svg{width:100%;max-width:300px;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
 .stage .cap{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
-.stage .price{position:absolute;top:12px;right:12px;background:var(--orange);color:#fff;font-weight:800;border-radius:10px;padding:4px 12px;font-size:18px;white-space:nowrap}
+.stage .price{position:relative;z-index:1;align-self:flex-end;margin:0 4px -14px 0;background:var(--orange);color:#fff;border-radius:12px;padding:6px 14px 4px;text-align:center;line-height:1;box-shadow:0 4px 0 var(--orange2);transform:rotate(3deg)}
+.stage .price b{display:block;font:400 clamp(34px,4vw,44px)/1 'Bebas Neue',Impact,sans-serif;white-space:nowrap}
+.stage .price small{font-size:13px;font-weight:700}
 .opts{display:grid;gap:18px;align-content:start}
 .lbl{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
 .lbl small{font-weight:500;color:var(--muted)}
@@ -56,7 +58,8 @@ p{margin:0 0 10px}
 .chip:focus-visible,.btn:focus-visible,.q button:focus-visible,input:focus-visible,textarea:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tipo .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;line-height:1.2;text-align:center;min-height:64px}
-.tipo .chip small{font-weight:600;font-size:13px;opacity:.85;white-space:nowrap}
+.tipo .chip small{font:400 22px/1 'Bebas Neue',Impact,sans-serif;color:var(--gold);white-space:nowrap;margin-top:4px;letter-spacing:.02em}
+.tipo .chip[aria-pressed=true] small{color:#0b1a0e}
 .sw{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:8px;vertical-align:-4px;border:2px solid rgba(255,255,255,.6)}
 .sw.v{background:#1f7a3a}.sw.b{background:#f4f1ea}
 .chip.cor{display:inline-flex;align-items:center}
@@ -71,13 +74,31 @@ p{margin:0 0 10px}
 .btn.sec{background:transparent;color:var(--paper-ink);border:2px solid var(--paper-ink);box-shadow:none}
 .link{background:none;border:0;color:var(--gold);font:700 14px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
 .hint{font-size:14px;color:var(--muted);margin:6px 0 0}
-.medidas{margin-top:4px}
-.medidas table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
-.medidas th,.medidas td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.medidas th:first-child,.medidas td:first-child{text-align:left}
-.medidas th{color:var(--muted);font-weight:600;font-size:13px}
-.medidas tr.on td{background:rgba(95,208,104,.16);font-weight:700}
-.medidas .tip{font-size:14px;background:rgba(244,196,78,.12);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 8px 8px 0;margin-top:10px;color:#f3e6c0}
+.alerta{background:rgba(244,196,78,.1);border:2px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:12px}
+.alerta>b{display:flex;gap:8px;align-items:center;color:var(--gold);font-size:16px;line-height:1.25}
+.alerta>b svg{flex:none;width:22px;height:22px}
+.alerta p{font-size:14px;margin:6px 0 0;color:#f3e6c0}
+.alerta .ol{font-size:14px;font-weight:700;margin:10px 0 6px}
+.alerta .chip{min-height:38px;min-width:44px;font-size:14px;padding:0 10px}
+.convres{font-size:14px;margin-top:8px;color:var(--ink)}
+.convres:empty{display:none}
+.convres b{color:var(--leaf)}
+.convres .btn{min-height:40px;font-size:14px;margin-top:8px;padding:0 14px}
+.regua{display:grid;gap:6px}
+.zr{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 12px 4px 10px;border-radius:10px;border:2px solid var(--line);background:#0f2614;color:var(--ink);cursor:pointer;font:600 14px Montserrat,system-ui,sans-serif;text-align:left}
+.zr:hover{border-color:var(--leaf)}
+.zr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zr .n{font:400 26px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em}
+.zr .tr{height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.zr .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#2f7a3d,var(--leaf))}
+.zr .m{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.zr .m b{color:var(--ink);font-size:14px}
+.zr[aria-checked=true]{background:var(--leaf);border-color:var(--leaf);color:#0b1a0e}
+.zr[aria-checked=true] .tr{background:rgba(11,26,14,.18)}
+.zr[aria-checked=true] .tr i{background:#0b1a0e}
+.zr[aria-checked=true] .m,.zr[aria-checked=true] .m b{color:#0b1a0e}
+.zr.sug:not([aria-checked=true]){border-color:var(--gold)}
+.reghead{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:0 14px 0 12px;font-size:13px;color:var(--muted)}
 .addrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .addrow .btn{flex:1 1 200px}
 .toast{min-height:22px;font-size:14px;color:var(--leaf);font-weight:700}
@@ -143,7 +164,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-
 footer img{width:44px;vertical-align:middle;margin-right:10px}
 .hide{display:none!important}
 @media(max-width:1020px){.shop{grid-template-columns:minmax(0,1fr)}.comanda{position:relative;top:0}}
-@media(max-width:720px){.builder{grid-template-columns:minmax(0,1fr)}.stage{min-height:0}.stage svg{max-width:220px}.pay{grid-template-columns:minmax(0,1fr)}
+@media(max-width:720px){.builder{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;position:relative;top:0}.stage svg{max-width:220px}.pay{grid-template-columns:minmax(0,1fr)}
 .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--orange);color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 -6px 18px rgba(0,0,0,.3)}
 .bar button{background:#fff;color:#7a3a0c;border:0;border-radius:10px;min-height:44px;padding:0 16px;font:800 15px Montserrat,sans-serif}
 body.hasbar{padding-bottom:72px}}
@@ -191,9 +212,15 @@ body.hasbar{padding-bottom:72px}}
     </div>
     <div>
      <span class="lbl">Tamanho <small id="szHint"></small></span>
-     <div class="row" id="optTam" role="group" aria-label="Tamanho"></div>
-     <button type="button" class="link" id="btnMed" aria-expanded="false" aria-controls="medidas">Ver tabela de medidas</button>
-     <div class="medidas hide" id="medidas"></div>
+     <div class="alerta" id="alerta">
+      <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2z" fill="#F4C44E"/><path d="M12 9v5" stroke="#1b120a" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.4" fill="#1b120a"/></svg>Atenção: os tamanhos mudaram em 2026</b>
+      <p id="alTxt"></p>
+      <div id="conv"><div class="ol">Qual tamanho você usou em 2025?</div><div class="row" id="optOld" role="group" aria-label="Tamanho usado em 2025"></div></div>
+      <div class="convres" id="convRes" role="status" aria-live="polite"></div>
+     </div>
+     <div class="reghead" aria-hidden="true"><span>Tam.</span><span>Largura</span><span>largura × altura</span></div>
+     <div class="regua" id="optTam" role="radiogroup" aria-label="Tamanho"></div>
+     <p class="hint">Medidas da peça esticada na mesa: largura de uma axila à outra, altura do ombro até a barra.</p>
     </div>
     <div>
      <span class="lbl">Quantidade</span>
@@ -282,11 +309,14 @@ const LIVE=GAS||!!API;
 let ready=!API;
 const TIPOS=[
  {id:'regata',nome:'Regata NBA',curto:'Regata',tams:[['P',70,53],['M',73,55],['G',76,57],['GG',77,60],['XG',80,64],['G1',80,68],['G2',82,70],['G3',84,72]],
-  tip:'Veste mais justo que a camisa de 2025. Pela largura: quem usou G deve pedir GG, e quem usou GG deve pedir XG.'},
+  aviso:'Trocamos de fornecedor e a peça nova veste mais justa. Não repita o tamanho do ano passado sem conferir: quase todo mundo sobe um tamanho.',
+  old:[['PP',50,'P'],['P',51,'P'],['M',54,'M'],['G',59,'GG'],['GG',63,'XG'],['XG',69,'G2'],['EXG',71,'G3'],['ESP',85,''],['MAMUTE',88,'']]},
  {id:'babylook',nome:'Baby look',curto:'Baby look',tams:[['P',56,42],['M',58,44],['G',60,46],['GG',62,48],['XG',65,51]],
-  tip:'A baby look nova é bem mais justa que a antiga com o mesmo tamanho. Compare a largura com uma blusa que você já tem.'},
+  aviso:'A baby look nova é bem mais justa que a de 2025: até a XG nova é mais estreita que a menor baby look antiga.',
+  old:[['PP',54,'M'],['P',57,'G'],['M',60,'GG'],['G',64,'XG'],['GG',68,'G1'],['XG',75,''],['EXG',78,''],['ESP',81,'']],paraRegata:true},
  {id:'infantil',nome:'Infantil',curto:'Infantil',tams:[['2',42,31],['4',45,32],['6',49,34],['8',53,36],['10',55,37],['12',58,40],['14',64,43],['16',66,45]],
-  tip:'Numeração por idade aproximada. Na dúvida, escolha um número acima para durar mais.'}];
+  aviso:'O infantil novo é mais estreito em todas as idades. Quem usou 12 em 2025 deve pedir 16. Se a criança já usava mais que 12, veja a Regata P (53 cm de largura).',old:[]}];
+const larg=(tipo,z)=>{const r=tipoOf(tipo).tams.find(x=>x[0]===z);return r?r[2]:0};
 const CORES=[{id:'Verde',cls:'v',body:'#1f7a3a',trim:'#E07B2A',ink:'#F4C44E'},{id:'Branca',cls:'b',body:'#f4f1ea',trim:'#1f7a3a',ink:'#1f7a3a'}];
 const PATHS={
  regata:'M62 10C72 52 128 52 138 10L160 14C157 52 164 78 178 90L176 210C140 217 60 217 24 210L22 90C36 78 43 52 40 14Z',
@@ -312,20 +342,31 @@ function shirt(tipo,cor,big){
   (big?`<circle cx="100" cy="${SYMY[tipo]+28}" r="31" fill="${cor==='Branca'?'#fff':'#f4f1ea'}" opacity=".95"/><use href="#sym" x="${100-28}" y="${SYMY[tipo]}"/>`+
   `<text x="100" y="${SYMY[tipo]+92}" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="30" fill="${c.ink}" letter-spacing="2">SDA</text>`:'<circle cx="100" cy="'+(SYMY[tipo]+28)+'" r="22" fill="'+c.trim+'"/>');
 }
-let sel={tipo:'regata',cor:'Verde',tam:'',q:1};
+let sel={tipo:'regata',cor:'Verde',tam:'',q:1,old:'',sug:''};
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('sda26cart')||'[]').filter(l=>tipoOf(l.tipo)&&corOf(l.cor)&&l.q>0)}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('sda26cart',JSON.stringify(cart))}catch(e){}};
+function convMsg(t){
+ const o=t.old.find(x=>x[0]===sel.old);if(!o)return '';
+ if(!o[2])return `Sua ${esc(o[0])} de 2025 tinha <b>${o[1]} cm</b> de largura e não tem equivalente este ano (a maior peça nova tem 72 cm). Fale com a gente no WhatsApp antes de pedir.`;
+ if(t.paraRegata)return `Para o mesmo caimento da sua baby look ${esc(o[0])} de 2025 (${o[1]} cm), a indicada é a <b>Regata NBA ${esc(o[2])}</b> (${larg('regata',o[2])} cm). Se prefere baby look mesmo, ela fica bem mais justa.<br><button type="button" class="btn" data-ir="${esc(o[2])}">Trocar para Regata NBA ${esc(o[2])}</button>`;
+ return `Usou <b>${esc(o[0])}</b> em 2025 (${o[1]} cm)? Peça <b>${esc(o[2])}</b> este ano (${larg(t.id,o[2])} cm). Já deixei marcado.`;
+}
 function renderOpts(){
  $('optTipo').innerHTML=TIPOS.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="${sel.tipo===t.id}">${t.nome}<small>${brlP(t.id)}</small></button>`).join('');
  $('optCor').innerHTML=CORES.map(c=>`<button type="button" class="chip cor" data-c="${c.id}" aria-pressed="${sel.cor===c.id}"><span class="sw ${c.cls}"></span>${c.id}</button>`).join('');
  const t=tipoOf(sel.tipo);
- $('optTam').innerHTML=t.tams.map(z=>`<button type="button" class="chip" data-z="${z[0]}" aria-pressed="${sel.tam===z[0]}">${z[0]}</button>`).join('');
+ const mx=Math.max(...t.tams.map(z=>z[2])),mn=Math.min(...t.tams.map(z=>z[2]))-6;
+ $('optTam').innerHTML=t.tams.map(z=>`<button type="button" class="zr${sel.sug===z[0]?' sug':''}" role="radio" data-z="${z[0]}" aria-checked="${sel.tam===z[0]}"><span class="n">${z[0]}</span><span class="tr"><i style="width:${Math.round((z[2]-mn)/(mx-mn)*100)}%"></i></span><span class="m"><b>${z[2]}</b> × ${z[1]} cm</span></button>`).join('');
  $('szHint').textContent=sel.tipo==='infantil'?'(idade)':'';
- $('medidas').innerHTML=`<table><thead><tr><th>Tamanho</th><th>Altura</th><th>Largura</th></tr></thead><tbody>${t.tams.map(z=>`<tr class="${sel.tam===z[0]?'on':''}"><td>${z[0]}</td><td>${z[1]} cm</td><td>${z[2]} cm</td></tr>`).join('')}</tbody></table><p class="hint">Medidas da peça, com ela esticada na mesa. Largura de uma axila à outra.</p><div class="tip">${t.tip}</div>`;
+ $('alTxt').textContent=t.aviso;
+ $('conv').classList.toggle('hide',!t.old.length);
+ $('optOld').innerHTML=t.old.map(o=>`<button type="button" class="chip" data-o="${o[0]}" aria-pressed="${sel.old===o[0]}">${o[0]}</button>`).join('');
+ $('convRes').innerHTML=convMsg(t);
  const sv=$('stShirt');sv.innerHTML=shirt(sel.tipo,sel.cor,true);
  sv.setAttribute('aria-label',`${t.nome} ${sel.cor.toLowerCase()}`);
- $('stPrice').textContent=brlP(sel.tipo);
+ $('stPrice').innerHTML=`<b>${esc(brlP(sel.tipo))}</b><small>cada</small>`;
+ $('btnAdd').textContent=ready?`Adicionar ao pedido · ${brl(preco(sel.tipo)*sel.q)}`:'Adicionar ao pedido';
  $('stCap').textContent=`${t.nome} · ${sel.cor}${sel.tam?' · '+sel.tam:''} · ilustração, a arte final pode variar`;
  $('qVal').textContent=sel.q;
 }
@@ -333,18 +374,22 @@ function pop(){const s=$('stShirt');s.classList.remove('pop');void s.offsetWidth
 function renderCart(){
  const n=cart.reduce((a,l)=>a+l.q,0),tot=cart.reduce((a,l)=>a+l.q*preco(l.tipo),0);
  $('cnt').textContent=n===1?'1 peça':n+' peças';
- $('tot').textContent=brl(tot);
- $('lines').innerHTML=cart.length?cart.map((l,i)=>`<li><svg viewBox="0 0 200 220" aria-hidden="true">${shirt(l.tipo,l.cor,false)}</svg><div class="d"><b>${esc(tipoOf(l.tipo).nome)} ${esc(l.cor.toLowerCase())}</b><span>Tamanho ${esc(l.tam)} · ${brl(preco(l.tipo))} cada</span></div><div class="r"><strong>${brl(l.q*preco(l.tipo))}</strong><span class="mini"><button type="button" data-m="${i}" aria-label="Tirar uma">−</button><output>${l.q}</output><button type="button" data-p="${i}" aria-label="Pôr mais uma">+</button></span></div></li>`).join(''):'<li class="empty">Nenhuma camisa ainda. Monte a sua ao lado e toque em “Adicionar ao pedido”. Dá pra misturar cores, tipos e tamanhos.</li>';
- $('barTxt').textContent=`${n===1?'1 peça':n+' peças'} · ${brl(tot)}`;
+ $('tot').textContent=ready?brl(tot):'R$ …';
+ $('lines').innerHTML=cart.length?cart.map((l,i)=>`<li><svg viewBox="0 0 200 220" aria-hidden="true">${shirt(l.tipo,l.cor,false)}</svg><div class="d"><b>${esc(tipoOf(l.tipo).nome)} ${esc(l.cor.toLowerCase())}</b><span>Tamanho ${esc(l.tam)} · ${brlP(l.tipo)} cada</span></div><div class="r"><strong>${ready?brl(l.q*preco(l.tipo)):'R$ …'}</strong><span class="mini"><button type="button" data-m="${i}" aria-label="Tirar uma">−</button><output>${l.q}</output><button type="button" data-p="${i}" aria-label="Pôr mais uma">+</button></span></div></li>`).join(''):'<li class="empty">Nenhuma camisa ainda. Monte a sua ao lado e toque em “Adicionar ao pedido”. Dá pra misturar cores, tipos e tamanhos.</li>';
+ $('barTxt').textContent=`${n===1?'1 peça':n+' peças'} · ${ready?brl(tot):'R$ …'}`;
  document.body.classList.toggle('hasbar',n>0);$('bar').classList.toggle('hide',n===0||!$('pagar').classList.contains('hide'));
  save();
 }
-$('optTipo').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;sel.tipo=b.dataset.t;if(!tipoOf(sel.tipo).tams.some(z=>z[0]===sel.tam))sel.tam='';renderOpts();pop()};
+$('optTipo').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;sel.tipo=b.dataset.t;sel.old='';sel.sug='';if(!tipoOf(sel.tipo).tams.some(z=>z[0]===sel.tam))sel.tam='';renderOpts();pop()};
 $('optCor').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;sel.cor=b.dataset.c;renderOpts();pop()};
 $('optTam').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;sel.tam=b.dataset.z;$('toast').textContent='';renderOpts()};
-$('btnMed').onclick=()=>{const m=$('medidas'),open=m.classList.toggle('hide')===false;$('btnMed').setAttribute('aria-expanded',open);$('btnMed').textContent=open?'Esconder tabela de medidas':'Ver tabela de medidas'};
-$('qMenos').onclick=()=>{sel.q=Math.max(1,sel.q-1);$('qVal').textContent=sel.q};
-$('qMais').onclick=()=>{sel.q=Math.min(20,sel.q+1);$('qVal').textContent=sel.q};
+$('alerta').onclick=e=>{
+ const o=e.target.closest('[data-o]'),ir=e.target.closest('[data-ir]');
+ if(o){const t=tipoOf(sel.tipo),r=t.old.find(x=>x[0]===o.dataset.o);sel.old=r[0];sel.sug=t.paraRegata?'':r[2];if(r[2]&&!t.paraRegata)sel.tam=r[2];renderOpts()}
+ if(ir){sel.tipo='regata';sel.tam=ir.dataset.ir;sel.sug=ir.dataset.ir;const old=tipoOf('babylook').old.find(x=>x[0]===sel.old);sel.old='';renderOpts();pop();$('toast').style.color='var(--leaf)';$('toast').textContent=`Trocado para Regata NBA ${sel.tam}${old?`, mesma folga da sua baby look ${old[0]}`:''}.`}
+};
+$('qMenos').onclick=()=>{sel.q=Math.max(1,sel.q-1);renderOpts()};
+$('qMais').onclick=()=>{sel.q=Math.min(20,sel.q+1);renderOpts()};
 $('btnAdd').onclick=()=>{
  const t=$('toast');
  if(!sel.tam){t.style.color='var(--err)';t.textContent='Escolha o tamanho antes de adicionar.';return}
@@ -442,9 +487,9 @@ function boot(){
 if(!LIVE)$('demo').classList.remove('hide');
 boot();
 if(API){
- const fail=()=>{$('demo').textContent='Não conseguimos carregar os preços agora. Recarregue a página em instantes.';$('demo').classList.remove('hide')};
- const tm=setTimeout(fail,15000);
- fetch(API+'?action=config').then(r=>r.json()).then(j=>{clearTimeout(tm);Object.assign(CFG,j);ready=true;$('demo').classList.add('hide');boot()}).catch(()=>{clearTimeout(tm);fail()});
+ const fail=why=>{$('demo').textContent='Não conseguimos carregar os preços agora. Recarregue a página em instantes.'+(why?' ('+why+')':'');$('demo').classList.remove('hide');$('formErr').textContent='A loja não conseguiu se conectar. Recarregue a página e tente de novo.'};
+ const tm=setTimeout(()=>fail('demorou demais'),15000);
+ fetch(API+'?action=config').then(r=>r.text()).then(tx=>{let j;try{j=JSON.parse(tx)}catch(e){throw new Error('resposta inesperada do Google')}if(!j||!j.precos)throw new Error('configuração incompleta');clearTimeout(tm);Object.assign(CFG,j);ready=true;$('demo').classList.add('hide');$('formErr').textContent='';boot()}).catch(err=>{clearTimeout(tm);fail(err&&err.message)});
 }
 }
 </script>
