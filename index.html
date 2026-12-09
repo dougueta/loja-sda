@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camisas 2026 · Samba da Árvore</title>
-<meta name="claude:search" content="Loja de pedidos das camisas 2026 do Samba da Árvore. A pessoa escolhe tipo (regata NBA, baby look ou infantil), modelo verde ou branco, tamanho e quantidade, monta um carrinho, preenche o contato e paga por PIX anexando o comprovante. Visual verde-escuro com laranja e dourado, fotos do grupo e uma comanda de papel como carrinho.">
+<meta name="claude:search" content="Loja de pedidos das camisas 2026 do Samba da Árvore. A pessoa escolhe tipo (regata NBA ou infantil), modelo verde ou branco, tamanho e quantidade, monta um carrinho, preenche o contato e paga por PIX anexando o comprovante. Visual verde-escuro com laranja e dourado, fotos do grupo e uma comanda de papel como carrinho.">
 <meta property="og:title" content="Camisas 2026 · Samba da Árvore">
-<meta property="og:description" content="Regata NBA, baby look e infantil, verde ou branca. Monte seu pedido e pague no PIX.">
+<meta property="og:description" content="Regata NBA e infantil, verde ou branca. Monte seu pedido e pague no PIX.">
 <meta property="og:image" content="https://dougueta.github.io/loja-sda/og.jpg">
 <meta property="og:url" content="https://dougueta.github.io/loja-sda/">
 <meta property="og:type" content="website">
@@ -57,7 +57,7 @@ p{margin:0 0 10px}
 .chip:hover{border-color:var(--green)}
 .chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .chip:focus-visible,.btn:focus-visible,.q button:focus-visible,input:focus-visible,textarea:focus-visible,.link:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.tipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tipo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tipo .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;line-height:1.2;text-align:center;min-height:64px}
 .tipo .chip small{font:400 22px/1 'Bebas Neue',Impact,sans-serif;color:var(--orange);white-space:nowrap;margin-top:4px;letter-spacing:.02em}
 .tipo .chip[aria-pressed=true] small{color:var(--gold)}
@@ -124,6 +124,12 @@ dialog.md::backdrop{background:rgba(36,22,13,.45);backdrop-filter:blur(3px)}
 .zr[aria-checked=true] .m,.zr[aria-checked=true] .m b{color:#fff}
 .zr.sug:not([aria-checked=true]){border-color:var(--orange)}
 .tams .chip{min-width:52px;font:400 22px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.03em}
+.chip[disabled],.md .tab button[disabled]{cursor:not-allowed;opacity:.45}
+.chip[disabled]{border-style:dashed;background:transparent}
+.chip[disabled]:hover{border-color:var(--line)}
+.md .tab button[disabled]:hover{background:none}
+.tams .chip[disabled],.md .tab button[disabled] .n{text-decoration:line-through}
+.lines .d em{display:block;font-style:normal;font-weight:700;color:var(--err);font-size:13px}
 .tams .chip.sug:not([aria-pressed=true]){border-color:var(--orange)}
 .reghead{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:0 14px 0 12px;font-size:13px;color:var(--muted)}
 .addrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -262,6 +268,7 @@ body.hasbar{padding-bottom:72px}}
      <span class="lbl">Tamanho <small id="szHint"></small></span>
      <button type="button" class="sizecall" id="abrirMed" aria-haspopup="dialog"><span class="tag">Novo</span><span><b>Tamanhos mudaram.</b> <span class="go">Ver medidas →</span></span></button>
      <div class="row tams" id="optTam" role="group" aria-label="Tamanho"></div>
+     <p class="hint hide" id="szOut">Tamanhos riscados estão esgotados.</p>
     </div>
     <div>
      <span class="lbl">Quantidade</span>
@@ -369,11 +376,8 @@ const TIPOS=[
  {id:'regata',nome:'Regata NBA',curto:'Regata',tams:[['P',70,53],['M',73,55],['G',76,57],['GG',77,60],['XG',80,64],['G1',80,68],['G2',82,70],['G3',84,72]],
   aviso:'Trocamos de fornecedor e a peça nova veste mais justa. Não repita o tamanho do ano passado sem conferir: quase todo mundo sobe um tamanho.',
   old:[['PP',50,'P'],['P',51,'P'],['M',54,'M'],['G',59,'GG'],['GG',63,'XG'],['XG',69,'G2'],['EXG',71,'G3'],['ESP',85,''],['MAMUTE',88,'']]},
- {id:'babylook',nome:'Baby look',curto:'Baby look',tams:[['P',56,42],['M',58,44],['G',60,46],['GG',62,48],['XG',65,51]],
-  aviso:'A baby look nova é bem mais justa que a de 2025: até a XG nova é mais estreita que a menor baby look antiga.',
-  old:[['PP',54,'M'],['P',57,'G'],['M',60,'GG'],['G',64,'XG'],['GG',68,'G1'],['XG',75,''],['EXG',78,''],['ESP',81,'']],paraRegata:true},
  {id:'infantil',nome:'Infantil',curto:'Infantil',tams:[['2',42,31],['4',45,32],['6',49,34],['8',53,36],['10',55,37],['12',58,40],['14',64,43],['16',66,45]],
-  aviso:'O infantil novo é mais estreito em todas as idades. Quem usou 12 em 2025 deve pedir 16. Se a criança já usava mais que 12, veja a Regata P (53 cm de largura).',old:[]}];
+  aviso:'O infantil novo é mais estreito em todas as idades. Quem usou 12 em 2025 deve pedir 16. Se a criança já usava mais que 12, veja as medidas da Regata NBA.',old:[]}];
 const larg=(tipo,z)=>{const r=tipoOf(tipo).tams.find(x=>x[0]===z);return r?r[2]:0};
 const CORES=[{id:'Verde',cls:'v',body:'#1E6B34',trim:'#B8652A',ink:'#F4C44E'},{id:'Branca',cls:'b',body:'#f4f1ea',trim:'#1E6B34',ink:'#1E6B34'}];
 const PATHS={
@@ -417,23 +421,26 @@ function renderMed(t){
  $('medTipo').textContent='· '+t.nome;
  $('medShirt').innerHTML=medSvg(t.id,sel.cor,z);
  $('medCap').textContent=z?`Tamanho ${z[0]}: ${z[2]} cm de axila a axila, ${z[1]} cm do ombro até a barra`:'Largura de axila a axila · altura do ombro até a barra';
- $('medTab').innerHTML=t.tams.map(r=>`<tr><td><button type="button" data-mz="${r[0]}" class="${sel.sug===r[0]?'sug':''}" aria-pressed="${sel.tam===r[0]}"><span class="n">${r[0]}</span><span>${r[2]} cm</span><span>${r[1]} cm</span></button></td></tr>`).join('');
+ $('medTab').innerHTML=t.tams.map(r=>`<tr><td><button type="button" data-mz="${r[0]}" class="${sel.sug===r[0]?'sug':''}" aria-pressed="${sel.tam===r[0]}"${out(sel.cor,t.id,r[0])?' disabled':''}><span class="n">${r[0]}</span><span>${r[2]} cm</span><span>${out(sel.cor,t.id,r[0])?'Esgotado':r[1]+' cm'}</span></button></td></tr>`).join('');
 }
 let sel={tipo:'regata',cor:'Verde',tam:'',q:1,old:'',sug:''};
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('sda26cart')||'[]').filter(l=>tipoOf(l.tipo)&&corOf(l.cor)&&l.q>0)}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('sda26cart',JSON.stringify(cart))}catch(e){}};
+const out=(cor,tipo,tam)=>Array.isArray(CFG.esgotados)&&CFG.esgotados.includes(cor+'|'+tipo+'|'+tam);
+const outTipo=(cor,t)=>t.tams.every(z=>out(cor,t.id,z[0]));
 function convMsg(t){
  const o=t.old.find(x=>x[0]===sel.old);if(!o)return '';
  if(!o[2])return `Sua ${esc(o[0])} de 2025 tinha <b>${o[1]} cm</b> de largura e não tem equivalente este ano (a maior peça nova tem 72 cm). Fale com a gente no WhatsApp antes de pedir.`;
- if(t.paraRegata)return `Para o mesmo caimento da sua baby look ${esc(o[0])} de 2025 (${o[1]} cm), a indicada é a <b>Regata NBA ${esc(o[2])}</b> (${larg('regata',o[2])} cm). Se prefere baby look mesmo, ela fica bem mais justa.<br><button type="button" class="btn" data-ir="${esc(o[2])}">Trocar para Regata NBA ${esc(o[2])}</button>`;
- return `Usou <b>${esc(o[0])}</b> em 2025 (${o[1]} cm)? Peça <b>${esc(o[2])}</b> este ano (${larg(t.id,o[2])} cm). Já deixei marcado.`;
+ return `Usou <b>${esc(o[0])}</b> em 2025 (${o[1]} cm)? Peça <b>${esc(o[2])}</b> este ano (${larg(t.id,o[2])} cm).${out(sel.cor,t.id,o[2])?' Esse tamanho está esgotado.':' Já deixei marcado.'}`;
 }
 function renderOpts(){
- $('optTipo').innerHTML=TIPOS.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="${sel.tipo===t.id}">${t.nome}<small>${brlP(t.id)}</small></button>`).join('');
+ if(sel.tam&&out(sel.cor,sel.tipo,sel.tam))sel.tam='';
+ $('optTipo').innerHTML=TIPOS.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="${sel.tipo===t.id}">${t.nome}<small>${outTipo(sel.cor,t)?'Esgotado':brlP(t.id)}</small></button>`).join('');
  $('optCor').innerHTML=CORES.map(c=>`<button type="button" class="chip cor" data-c="${c.id}" aria-pressed="${sel.cor===c.id}"><span class="sw ${c.cls}"></span>${c.id}</button>`).join('');
  const t=tipoOf(sel.tipo);
- $('optTam').innerHTML=t.tams.map(z=>`<button type="button" class="chip tam${sel.sug===z[0]?' sug':''}" data-z="${z[0]}" aria-pressed="${sel.tam===z[0]}">${z[0]}</button>`).join('');
+ $('optTam').innerHTML=t.tams.map(z=>`<button type="button" class="chip tam${sel.sug===z[0]?' sug':''}" data-z="${z[0]}" aria-pressed="${sel.tam===z[0]}"${out(sel.cor,t.id,z[0])?` disabled title="Esgotado" aria-label="${z[0]}, esgotado"`:''}>${z[0]}</button>`).join('');
+ $('szOut').classList.toggle('hide',!t.tams.some(z=>out(sel.cor,t.id,z[0])));
  $('szHint').textContent=sel.tipo==='infantil'?'(idade)':'';
  $('alTxt').textContent=t.aviso;
  $('conv').classList.toggle('hide',!t.old.length);
@@ -451,7 +458,7 @@ function renderCart(){
  const n=cart.reduce((a,l)=>a+l.q,0),tot=cart.reduce((a,l)=>a+l.q*preco(l.tipo),0);
  $('cnt').textContent=n===1?'1 peça':n+' peças';
  $('tot').textContent=ready?brl(tot):'R$ …';
- $('lines').innerHTML=cart.length?cart.map((l,i)=>`<li><svg viewBox="0 0 200 220" aria-hidden="true">${shirt(l.tipo,l.cor,false)}</svg><div class="d"><b>${esc(tipoOf(l.tipo).nome)} ${esc(l.cor.toLowerCase())}</b><span>Tamanho ${esc(l.tam)} · ${brlP(l.tipo)} cada</span></div><div class="r"><strong>${ready?brl(l.q*preco(l.tipo)):'R$ …'}</strong><span class="mini"><button type="button" data-m="${i}" aria-label="Tirar uma">−</button><output>${l.q}</output><button type="button" data-p="${i}" aria-label="Pôr mais uma">+</button></span></div></li>`).join(''):'<li class="empty">Nenhuma camisa ainda. Monte a sua ao lado e toque em “Adicionar ao pedido”. Dá pra misturar cores, tipos e tamanhos.</li>';
+ $('lines').innerHTML=cart.length?cart.map((l,i)=>`<li><svg viewBox="0 0 200 220" aria-hidden="true">${shirt(l.tipo,l.cor,false)}</svg><div class="d"><b>${esc(tipoOf(l.tipo).nome)} ${esc(l.cor.toLowerCase())}</b><span>Tamanho ${esc(l.tam)} · ${brlP(l.tipo)} cada</span>${out(l.cor,l.tipo,l.tam)?'<em>Esgotou: tire este item</em>':''}</div><div class="r"><strong>${ready?brl(l.q*preco(l.tipo)):'R$ …'}</strong><span class="mini"><button type="button" data-m="${i}" aria-label="Tirar uma">−</button><output>${l.q}</output><button type="button" data-p="${i}" aria-label="Pôr mais uma">+</button></span></div></li>`).join(''):'<li class="empty">Nenhuma camisa ainda. Monte a sua ao lado e toque em “Adicionar ao pedido”. Dá pra misturar cores, tipos e tamanhos.</li>';
  $('barTxt').textContent=`${n===1?'1 peça':n+' peças'} · ${ready?brl(tot):'R$ …'}`;
  document.body.classList.toggle('hasbar',n>0);$('bar').classList.toggle('hide',n===0||!$('pagar').classList.contains('hide'));
  save();
@@ -464,9 +471,8 @@ $('abrirMed').onclick=()=>{renderOpts();md.showModal()};
 $('fecharMed').onclick=$('okMed').onclick=()=>md.close();
 md.addEventListener('click',e=>{if(e.target===md)md.close();const z=e.target.closest('[data-mz]');if(z){sel.tam=z.dataset.mz;$('toast').textContent='';renderOpts()}});
 md.onclick=e=>{
- const o=e.target.closest('[data-o]'),ir=e.target.closest('[data-ir]');
- if(o){const t=tipoOf(sel.tipo),r=t.old.find(x=>x[0]===o.dataset.o);sel.old=r[0];sel.sug=t.paraRegata?'':r[2];if(r[2]&&!t.paraRegata)sel.tam=r[2];renderOpts()}
- if(ir){sel.tipo='regata';sel.tam=ir.dataset.ir;sel.sug=ir.dataset.ir;const old=tipoOf('babylook').old.find(x=>x[0]===sel.old);sel.old='';renderOpts();$('toast').style.color='var(--leaf)';$('toast').textContent=`Trocado para Regata NBA ${sel.tam}${old?`, mesma folga da sua baby look ${old[0]}`:''}.`}
+ const o=e.target.closest('[data-o]');
+ if(o){const t=tipoOf(sel.tipo),r=t.old.find(x=>x[0]===o.dataset.o);sel.old=r[0];sel.sug=r[2];if(r[2])sel.tam=r[2];renderOpts()}
 };
 $('qMenos').onclick=()=>{sel.q=Math.max(1,sel.q-1);renderOpts()};
 $('qMais').onclick=()=>{sel.q=Math.min(20,sel.q+1);renderOpts()};
@@ -502,6 +508,8 @@ $('form').addEventListener('submit',async e=>{
  fieldErr('whats',w.length<10||w.length>11?'Coloque o WhatsApp com DDD, só números.':'');
  fieldErr('email',email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'Confira o e-mail.':'');
  if(!ready){$('formErr').textContent='Carregando os preços, tente de novo em instantes.';return}
+ const fora=cart.find(l=>out(l.cor,l.tipo,l.tam));
+ if(fora){$('formErr').textContent=`${tipoOf(fora.tipo).nome} ${fora.cor.toLowerCase()} ${fora.tam} esgotou. Tire esse item do pedido para continuar.`;return}
  if(!cart.length){$('formErr').textContent='Adicione pelo menos uma camisa ao pedido.';return}
  if(document.querySelector('.f.bad')){document.querySelector('.f.bad input').focus();return}
  const b=$('btnSend');b.disabled=true;b.textContent='Enviando…';
@@ -509,7 +517,7 @@ $('form').addEventListener('submit',async e=>{
   const res=await call('submitOrder',{nome,whats:w,email,obs:$('obs').value.trim(),itens:cart.map(l=>({tipo:l.tipo,modelo:l.cor,tamanho:l.tam,qtd:l.q}))});
   order={id:res.id,token:res.token,total:res.total,itens:cart.slice()};
   showPay();
- }catch(err){$('formErr').textContent='Não deu para enviar agora ('+(err&&err.message?err.message:'erro de conexão')+'). Tente de novo em instantes.'}
+ }catch(err){atualizaEstoque();$('formErr').textContent='Não deu para enviar agora ('+(err&&err.message?err.message:'erro de conexão')+'). Tente de novo em instantes.'}
  b.disabled=false;b.textContent='Enviar pedido e ir para o pagamento';
 });
 /* PIX copia e cola (padrão EMV do Banco Central) */
@@ -557,7 +565,8 @@ $('btnUp').onclick=()=>{
   }catch(err){$('upErr').textContent='Não deu para enviar ('+(err&&err.message?err.message:'erro de conexão')+'). Tente de novo.';b.disabled=false;b.textContent='Enviar comprovante'}};
  r.onerror=()=>{$('upErr').textContent='Não consegui ler o arquivo. Tente outro.';b.disabled=false;b.textContent='Enviar comprovante'};
  r.readAsDataURL(file)};
-$('btnNovo').onclick=()=>{order=null;file=null;$('pagar').classList.add('hide');$('loja').classList.remove('hide');$('upCard').classList.remove('hide');$('doneCard').classList.add('hide');$('prev').classList.add('hide');$('btnUp').disabled=true;$('btnUp').textContent='Enviar comprovante';$('file').value='';renderCart();window.scrollTo({top:0})};
+async function atualizaEstoque(){if(!API)return;try{const j=await(await fetch(API+'?action=config')).json();if(j&&j.precos){Object.assign(CFG,j);renderOpts();renderCart()}}catch(e){}}
+$('btnNovo').onclick=()=>{atualizaEstoque();order=null;file=null;$('pagar').classList.add('hide');$('loja').classList.remove('hide');$('upCard').classList.remove('hide');$('doneCard').classList.add('hide');$('prev').classList.add('hide');$('btnUp').disabled=true;$('btnUp').textContent='Enviar comprovante';$('file').value='';renderCart();window.scrollTo({top:0})};
 function boot(){
  if(CFG.aviso){$('aviso').textContent=CFG.aviso;$('aviso').classList.remove('hide')}
  if(digits(CFG.whats).length>=10&&!$('ftWhats').firstChild){const a=document.createElement('a');a.href='https://wa.me/55'+digits(CFG.whats).replace(/^55(?=\d{10,11}$)/,'');a.textContent='Dúvidas? Chame no WhatsApp';a.style.color='var(--leaf)';a.target='_blank';a.rel='noopener';$('ftWhats').appendChild(a)}
