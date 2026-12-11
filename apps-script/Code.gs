@@ -66,10 +66,16 @@ function getConfig_() {
   };
 }
 
-/** Estoque inicial, usado só na criação da aba. Depois disso vale o que estiver na planilha. */
+/** Estoque inicial por cor, tipo e tamanho, usado só na criação da aba. Depois disso vale o que estiver na planilha. */
 const ESTOQUE_INICIAL = {
-  regata:   { P: 0, M: 15, G: 2, GG: 50, XG: 27, G1: 12, G2: 0, G3: 7 },
-  infantil: { '16': 7 }
+  Branca: {
+    regata:   { M: 9, G: 1, GG: 30, XG: 16, G1: 7, G3: 4 },
+    infantil: { '16': 4 }
+  },
+  Verde: {
+    regata:   { M: 6, G: 1, GG: 20, XG: 11, G1: 5, G3: 3 },
+    infantil: { '16': 3 }
+  }
 };
 
 /** Pedidos que ocupam estoque: os que existem na aba Pedidos e não estão como Cancelado ou Teste. */
@@ -118,8 +124,10 @@ function criarEstoque() {
   if (ss.getSheetByName(ABA_ESTOQUE)) throw new Error('A aba Estoque já existe. Para recriar, renomeie a atual primeiro.');
   const dados = [];
   Object.keys(TIPOS).forEach(function (k) {
-    TIPOS[k].tamanhos.forEach(function (t) {
-      dados.push(['Ambas', TIPOS[k].nome, t, (ESTOQUE_INICIAL[k] || {})[t] || 0]);
+    MODELOS.forEach(function (m) {
+      TIPOS[k].tamanhos.forEach(function (t) {
+        dados.push([m, TIPOS[k].nome, t, ((ESTOQUE_INICIAL[m] || {})[k] || {})[t] || 0]);
+      });
     });
   });
   const n = dados.length, fim = n + 1, sh = ss.insertSheet(ABA_ESTOQUE);

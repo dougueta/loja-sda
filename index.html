@@ -261,8 +261,8 @@ body.hasbar{padding-bottom:72px}}
      <div class="tipo" id="optTipo" role="group" aria-label="Tipo"></div>
     </div>
     <div>
-     <span class="lbl">Modelo</span>
-     <div class="row" id="optCor" role="group" aria-label="Modelo"></div>
+     <span class="lbl">Cor</span>
+     <div class="row" id="optCor" role="group" aria-label="Cor"></div>
     </div>
     <div>
      <span class="lbl">Tamanho <small id="szHint"></small></span>
@@ -428,6 +428,7 @@ let cart=[];
 try{cart=JSON.parse(localStorage.getItem('sda26cart')||'[]').filter(l=>tipoOf(l.tipo)&&corOf(l.cor)&&l.q>0)}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('sda26cart',JSON.stringify(cart))}catch(e){}};
 const out=(cor,tipo,tam)=>Array.isArray(CFG.esgotados)&&CFG.esgotados.includes(cor+'|'+tipo+'|'+tam);
+const outAmbas=(tipo,tam)=>CORES.every(c=>out(c.id,tipo,tam));
 const outTipo=(cor,t)=>t.tams.every(z=>out(cor,t.id,z[0]));
 function convMsg(t){
  const o=t.old.find(x=>x[0]===sel.old);if(!o)return '';
@@ -439,8 +440,11 @@ function renderOpts(){
  $('optTipo').innerHTML=TIPOS.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="${sel.tipo===t.id}">${t.nome}<small>${outTipo(sel.cor,t)?'Esgotado':brlP(t.id)}</small></button>`).join('');
  $('optCor').innerHTML=CORES.map(c=>`<button type="button" class="chip cor" data-c="${c.id}" aria-pressed="${sel.cor===c.id}"><span class="sw ${c.cls}"></span>${c.id}</button>`).join('');
  const t=tipoOf(sel.tipo);
- $('optTam').innerHTML=t.tams.map(z=>`<button type="button" class="chip tam${sel.sug===z[0]?' sug':''}" data-z="${z[0]}" aria-pressed="${sel.tam===z[0]}"${out(sel.cor,t.id,z[0])?` disabled title="Esgotado" aria-label="${z[0]}, esgotado"`:''}>${z[0]}</button>`).join('');
- $('szOut').classList.toggle('hide',!t.tams.some(z=>out(sel.cor,t.id,z[0])));
+ // Sem estoque em nenhuma cor: nem aparece. Sem estoque só nesta cor: aparece riscado.
+ const tams=t.tams.filter(z=>!outAmbas(t.id,z[0])),fora=tams.some(z=>out(sel.cor,t.id,z[0]));
+ $('optTam').innerHTML=tams.map(z=>`<button type="button" class="chip tam${sel.sug===z[0]?' sug':''}" data-z="${z[0]}" aria-pressed="${sel.tam===z[0]}"${out(sel.cor,t.id,z[0])?` disabled title="Esgotado" aria-label="${z[0]}, esgotado"`:''}>${z[0]}</button>`).join('');
+ $('szOut').classList.toggle('hide',tams.length>0&&!fora);
+ $('szOut').textContent=tams.length?`Tamanhos riscados estão esgotados na cor ${sel.cor.toLowerCase()}.`:'Esgotado em todas as cores e tamanhos.';
  $('szHint').textContent=sel.tipo==='infantil'?'(idade)':'';
  $('alTxt').textContent=t.aviso;
  $('conv').classList.toggle('hide',!t.old.length);
@@ -464,7 +468,8 @@ function renderCart(){
  save();
 }
 $('optTipo').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;sel.tipo=b.dataset.t;sel.old='';sel.sug='';if(!tipoOf(sel.tipo).tams.some(z=>z[0]===sel.tam))sel.tam='';renderOpts()};
-$('optCor').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;sel.cor=b.dataset.c;renderOpts()};
+$('optCor').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const tam=sel.tam;sel.cor=b.dataset.c;$('toast').textContent='';renderOpts();
+ if(tam&&!sel.tam){$('toast').style.color='var(--err)';$('toast').textContent=`O tamanho ${tam} está esgotado na cor ${sel.cor.toLowerCase()}. Escolha outro.`}};
 $('optTam').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;sel.tam=b.dataset.z;$('toast').textContent='';renderOpts()};
 const md=$('medidas');
 $('abrirMed').onclick=()=>{renderOpts();md.showModal()};
