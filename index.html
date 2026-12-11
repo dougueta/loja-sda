@@ -6,7 +6,7 @@
 <title>Camisas 2026 · Samba da Árvore</title>
 <meta name="claude:search" content="Loja de pedidos das camisas 2026 do Samba da Árvore. A pessoa escolhe tipo (regata NBA ou infantil), modelo verde ou branco, tamanho e quantidade, monta um carrinho, preenche o contato e paga por PIX anexando o comprovante. Visual verde-escuro com laranja e dourado, fotos do grupo e uma comanda de papel como carrinho.">
 <meta property="og:title" content="Camisas 2026 · Samba da Árvore">
-<meta property="og:description" content="Regata NBA e infantil, verde ou branca. Monte seu pedido e pague no PIX.">
+<meta property="og:description" content="Regata NBA adulto e infantil, verde ou branca. Monte seu pedido e pague no PIX.">
 <meta property="og:image" content="https://dougueta.github.io/loja-sda/og.jpg">
 <meta property="og:url" content="https://dougueta.github.io/loja-sda/">
 <meta property="og:type" content="website">
@@ -44,9 +44,15 @@ p{margin:0 0 10px}
 .shop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .builder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
 .stage{position:sticky;top:16px;align-self:start;border-radius:14px;background:radial-gradient(120% 80% at 50% 20%,#FFFDF7 0%,#EFE6D2 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px 12px;min-height:340px}
-.stage svg{width:100%;max-width:300px;height:auto;filter:drop-shadow(0 14px 14px rgba(36,22,13,.16))}
+.stage>img{width:100%;max-width:330px;height:auto;filter:drop-shadow(0 14px 14px rgba(36,22,13,.16))}
 .stage .cap{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
-.stage .price{position:relative;z-index:1;align-self:flex-end;margin:0 4px -14px 0;background:var(--orange);color:#fff;border-radius:12px;padding:6px 14px 4px;text-align:center;line-height:1;box-shadow:0 4px 0 var(--orange2),0 0 0 3px #fff;transform:rotate(3deg)}
+.lados{display:flex;gap:10px;margin-top:14px}
+.lados button{display:flex;align-items:center;gap:8px;min-height:60px;padding:4px 14px 4px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer}
+.lados img{width:36px;height:auto}
+.lados button:hover{border-color:var(--green)}
+.lados button[aria-pressed=true]{border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+.lados button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.stage .price{position:relative;z-index:1;align-self:flex-end;margin:0 4px 10px 0;background:var(--orange);color:#fff;border-radius:12px;padding:6px 14px 4px;text-align:center;line-height:1;box-shadow:0 4px 0 var(--orange2),0 0 0 3px #fff;transform:rotate(3deg)}
 .stage .price b{display:block;font:400 clamp(34px,4vw,44px)/1 'Bebas Neue',Impact,sans-serif;white-space:nowrap}
 .stage .price small{font-size:13px;font-weight:700}
 .opts{display:grid;gap:18px;align-content:start}
@@ -142,7 +148,7 @@ dialog.md::backdrop{background:rgba(36,22,13,.45);backdrop-filter:blur(3px)}
 .comanda h2 small{font:700 14px Montserrat,sans-serif;color:var(--muted)}
 .lines{list-style:none;margin:12px 0 0;padding:0;border-top:2px dashed var(--paper-line)}
 .lines li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--paper-line)}
-.lines svg{width:40px;height:44px}
+.lines li>img{width:40px;height:auto}
 .lines .d b{display:block;font-size:15px;line-height:1.25}
 .lines .d span{font-size:13px;color:#6b6250}
 .lines .r{text-align:right;display:grid;gap:4px;justify-items:end}
@@ -211,7 +217,7 @@ body.loading{overflow:hidden}
 @keyframes sda-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.loader .ring{animation-duration:4s}.loader .sy{animation:none}}
 @media(max-width:1020px){.shop{grid-template-columns:minmax(0,1fr)}.comanda{position:relative;top:0}}
-@media(max-width:720px){.md .bd{grid-template-columns:minmax(0,1fr)}.md figure svg{max-width:220px}.builder{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;position:relative;top:0}.stage svg{max-width:220px}.pay{grid-template-columns:minmax(0,1fr)}
+@media(max-width:720px){.md .bd{grid-template-columns:minmax(0,1fr)}.md figure svg{max-width:220px}.builder{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;position:relative;top:0}.stage>img{max-width:270px}.pay{grid-template-columns:minmax(0,1fr)}
 .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--orange);color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 -6px 18px rgba(36,22,13,.18)}
 .bar button{background:#fff;color:var(--orange2);border:0;border-radius:10px;min-height:44px;padding:0 16px;font:800 15px Montserrat,sans-serif}
 body.hasbar{padding-bottom:72px}}
@@ -251,11 +257,12 @@ body.hasbar{padding-bottom:72px}}
   <section class="builder" aria-labelledby="t-monte">
    <div class="stage">
     <span class="price" id="stPrice"></span>
-    <svg id="stShirt" viewBox="0 0 200 220" role="img" aria-label="Camisa escolhida"></svg>
+    <img id="stShirt" src="img/verde-frente.webp" width="900" height="1272" alt="Regata verde, frente">
+    <div class="lados" id="optLado" role="group" aria-label="Ver frente ou costas"></div>
     <div class="cap" id="stCap"></div>
    </div>
    <div class="opts">
-    <h2 id="t-monte">Escolha sua camiseta</h2>
+    <h2 id="t-monte">Escolha sua regata</h2>
     <div>
      <span class="lbl">Tipo</span>
      <div class="tipo" id="optTipo" role="group" aria-label="Tipo"></div>
@@ -328,7 +335,7 @@ body.hasbar{padding-bottom:72px}}
    <div class="ok">
     <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#48A842"/><path d="M24 43l12 12 25-26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2>Comprovante recebido!</h2>
-    <p>Valeu! Vamos conferir o pagamento e chamar você no WhatsApp para combinar a entrega da sua camisa.</p>
+    <p>Valeu! Vamos conferir o pagamento e chamar você no WhatsApp para combinar a entrega da sua regata.</p>
     <button type="button" class="btn" id="btnNovo">Fazer outro pedido</button>
    </div>
   </section>
@@ -376,19 +383,11 @@ const TIPOS=[
  {id:'regata',nome:'Regata NBA',curto:'Regata',tams:[['P',70,53],['M',73,55],['G',76,57],['GG',77,60],['XG',80,64],['G1',80,68],['G2',82,70],['G3',84,72]],
   aviso:'Trocamos de fornecedor e a peça nova veste mais justa. Não repita o tamanho do ano passado sem conferir: quase todo mundo sobe um tamanho.',
   old:[['PP',50,'P'],['P',51,'P'],['M',54,'M'],['G',59,'GG'],['GG',63,'XG'],['XG',69,'G2'],['EXG',71,'G3'],['ESP',85,''],['MAMUTE',88,'']]},
- {id:'infantil',nome:'Infantil',curto:'Infantil',tams:[['2',42,31],['4',45,32],['6',49,34],['8',53,36],['10',55,37],['12',58,40],['14',64,43],['16',66,45]],
+ {id:'infantil',nome:'Regata infantil',curto:'Infantil',tams:[['2',42,31],['4',45,32],['6',49,34],['8',53,36],['10',55,37],['12',58,40],['14',64,43],['16',66,45]],
   aviso:'O infantil novo é mais estreito em todas as idades. Quem usou 12 em 2025 deve pedir 16. Se a criança já usava mais que 12, veja as medidas da Regata NBA.',old:[]}];
 const larg=(tipo,z)=>{const r=tipoOf(tipo).tams.find(x=>x[0]===z);return r?r[2]:0};
 const CORES=[{id:'Verde',cls:'v',body:'#1E6B34',trim:'#B8652A',ink:'#F4C44E'},{id:'Branca',cls:'b',body:'#f4f1ea',trim:'#1E6B34',ink:'#1E6B34'}];
-const PATHS={
- regata:'M62 10C72 52 128 52 138 10L160 14C157 52 164 78 178 90L176 210C140 217 60 217 24 210L22 90C36 78 43 52 40 14Z',
- babylook:'M72 12C82 32 118 32 128 12L164 24L192 62L170 78L160 70C155 95 152 112 158 136C163 162 160 190 162 210C130 216 70 216 38 210C40 190 37 162 42 136C48 112 45 95 40 70L30 78L8 62L36 24Z',
- infantil:'M74 30C84 48 116 48 126 30L160 40L186 74L166 88L156 82L156 206C130 211 70 211 44 206L44 82L34 88L14 74L40 40Z'};
-const TRIM={
- regata:'M62 10C72 52 128 52 138 10M40 14C43 52 36 78 22 90M160 14C157 52 164 78 178 90',
- babylook:'M72 12C82 32 118 32 128 12M192 62L170 78M8 62L30 78',
- infantil:'M74 30C84 48 116 48 126 30M186 74L166 88M14 74L34 88'};
-const SYMY={regata:66,babylook:52,infantil:66};
+const foto=(cor,lado,p)=>`img/${cor.toLowerCase()}-${lado}${p?'-p':''}.webp`;
 const brl=n=>'R$ '+Number(n).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -396,21 +395,12 @@ const tipoOf=id=>TIPOS.find(t=>t.id===id);
 const corOf=id=>CORES.find(c=>c.id===id);
 const preco=t=>Number(CFG.precos[t])||0;
 const brlP=t=>ready?brl(preco(t)):'R$ …';
-function shirt(tipo,cor,big){
- const c=corOf(cor),s=big?56:0;
- return `<path class="body" d="${PATHS[tipo]}" fill="${c.body}" stroke="${cor==='Branca'?'#cfc8b6':'none'}" stroke-width="1.5"/>`+
-  `<path d="${PATHS[tipo]}" fill="url(#shade)"/>`+
-  `<path d="${TRIM[tipo]}" fill="none" stroke="${c.trim}" stroke-width="${tipo==='regata'?7:5}" stroke-linecap="round"/>`+
-  (big?`<circle cx="100" cy="${SYMY[tipo]+28}" r="31" fill="${cor==='Branca'?'#fff':'#f4f1ea'}" opacity=".95"/><use href="#sym" x="${100-28}" y="${SYMY[tipo]}"/>`+
-  `<text x="100" y="${SYMY[tipo]+92}" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="30" fill="${c.ink}" letter-spacing="2">SDA</text>`:'<circle cx="100" cy="'+(SYMY[tipo]+28)+'" r="22" fill="'+c.trim+'"/>');
-}
-const GEO={regata:{x1:22,x2:178,y:100,t:10,b:213},babylook:{x1:42,x2:158,y:104,t:12,b:213},infantil:{x1:44,x2:156,y:96,t:30,b:209}};
+const GEO={x1:32,x2:168,y:104,t:8,b:212};
 function medSvg(tipo,cor,z){
- const c=corOf(cor),g=GEO[tipo],O=cor==='Verde'?'#F4C44E':'#B8652A',xr=g.x2+22,ym=(g.t+g.b)/2;
+ const g=GEO,O='#B8652A',xr=g.x2+22,ym=(g.t+g.b)/2;
  const pill=(x,y,t)=>`<rect x="${x-27}" y="${y-12}" width="54" height="24" rx="12" fill="#B8652A"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="13" fill="#fff">${t}</text>`;
  return `<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="${O}"/></marker></defs>`+
-  `<path d="${PATHS[tipo]}" fill="${c.body}" stroke="${cor==='Branca'?'#cfc8b6':'none'}" stroke-width="1.5"/><path d="${PATHS[tipo]}" fill="url(#shade)"/>`+
-  `<path d="${TRIM[tipo]}" fill="none" stroke="${c.trim}" stroke-width="${tipo==='regata'?7:5}" stroke-linecap="round"/>`+
+  `<image href="${foto(cor,'frente')}" x="28" y="8" width="144" height="204"/>`+
   `<line x1="${g.x1+6}" y1="${g.y}" x2="${g.x2-6}" y2="${g.y}" stroke="${O}" stroke-width="2.5" stroke-dasharray="6 4" marker-start="url(#ah)" marker-end="url(#ah)"/>`+
   `<line x1="${g.x2-4}" y1="${g.t}" x2="${xr+6}" y2="${g.t}" stroke="${O}" stroke-width="1" opacity=".6"/><line x1="${g.x2-4}" y1="${g.b}" x2="${xr+6}" y2="${g.b}" stroke="${O}" stroke-width="1" opacity=".6"/>`+
   `<line x1="${xr}" y1="${g.t+3}" x2="${xr}" y2="${g.b-3}" stroke="${O}" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>`+
@@ -423,7 +413,7 @@ function renderMed(t){
  $('medCap').textContent=z?`Tamanho ${z[0]}: ${z[2]} cm de axila a axila, ${z[1]} cm do ombro até a barra`:'Largura de axila a axila · altura do ombro até a barra';
  $('medTab').innerHTML=t.tams.map(r=>`<tr><td><button type="button" data-mz="${r[0]}" class="${sel.sug===r[0]?'sug':''}" aria-pressed="${sel.tam===r[0]}"${out(sel.cor,t.id,r[0])?' disabled':''}><span class="n">${r[0]}</span><span>${r[2]} cm</span><span>${out(sel.cor,t.id,r[0])?'Esgotado':r[1]+' cm'}</span></button></td></tr>`).join('');
 }
-let sel={tipo:'regata',cor:'Verde',tam:'',q:1,old:'',sug:''};
+let sel={tipo:'regata',cor:'Verde',lado:'frente',tam:'',q:1,old:'',sug:''};
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('sda26cart')||'[]').filter(l=>tipoOf(l.tipo)&&corOf(l.cor)&&l.q>0)}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('sda26cart',JSON.stringify(cart))}catch(e){}};
@@ -451,18 +441,20 @@ function renderOpts(){
  $('optOld').innerHTML=t.old.map(o=>`<button type="button" class="chip" data-o="${o[0]}" aria-pressed="${sel.old===o[0]}">${o[0]}</button>`).join('');
  $('convRes').innerHTML=convMsg(t);
  renderMed(t);
- const sv=$('stShirt');sv.innerHTML=shirt(sel.tipo,sel.cor,true);
- sv.setAttribute('aria-label',`${t.nome} ${sel.cor.toLowerCase()}`);
+ const sv=$('stShirt'),src=foto(sel.cor,sel.lado);
+ if(sv.getAttribute('src')!==src)sv.src=src;
+ sv.alt=`${t.nome} ${sel.cor.toLowerCase()}, ${sel.lado}`;
+ $('optLado').innerHTML=['frente','costas'].map(l=>`<button type="button" data-l="${l}" aria-pressed="${sel.lado===l}"><img src="${foto(sel.cor,l,true)}" alt="" width="36" height="51">${l==='frente'?'Frente':'Costas'}</button>`).join('');
  $('stPrice').innerHTML=`<b>${esc(brlP(sel.tipo))}</b><small>cada</small>`;
- $('btnAdd').textContent=ready?`Adicionar ao pedido · ${brl(preco(sel.tipo)*sel.q)}`:'Adicionar ao pedido';
- $('stCap').textContent=`${t.nome} · ${sel.cor}${sel.tam?' · '+sel.tam:''} · ilustração, a arte final pode variar`;
+ $('btnAdd').textContent=ready?`Adicionar ao pedido · ${brl(preco(sel.tipo)*sel.q).replace(" "," ")}`:'Adicionar ao pedido';
+ $('stCap').textContent=`${t.nome} · ${sel.cor}${sel.tam?' · '+sel.tam:''} · imagem ilustrativa`;
  $('qVal').textContent=sel.q;
 }
 function renderCart(){
  const n=cart.reduce((a,l)=>a+l.q,0),tot=cart.reduce((a,l)=>a+l.q*preco(l.tipo),0);
  $('cnt').textContent=n===1?'1 peça':n+' peças';
  $('tot').textContent=ready?brl(tot):'R$ …';
- $('lines').innerHTML=cart.length?cart.map((l,i)=>`<li><svg viewBox="0 0 200 220" aria-hidden="true">${shirt(l.tipo,l.cor,false)}</svg><div class="d"><b>${esc(tipoOf(l.tipo).nome)} ${esc(l.cor.toLowerCase())}</b><span>Tamanho ${esc(l.tam)} · ${brlP(l.tipo)} cada</span>${out(l.cor,l.tipo,l.tam)?'<em>Esgotou: tire este item</em>':''}</div><div class="r"><strong>${ready?brl(l.q*preco(l.tipo)):'R$ …'}</strong><span class="mini"><button type="button" data-m="${i}" aria-label="Tirar uma">−</button><output>${l.q}</output><button type="button" data-p="${i}" aria-label="Pôr mais uma">+</button></span></div></li>`).join(''):'<li class="empty">Nenhuma camisa ainda. Monte a sua ao lado e toque em “Adicionar ao pedido”. Dá pra misturar cores, tipos e tamanhos.</li>';
+ $('lines').innerHTML=cart.length?cart.map((l,i)=>`<li><img src="${foto(l.cor,'frente',true)}" alt="" width="40" height="57"><div class="d"><b>${esc(tipoOf(l.tipo).nome)} ${esc(l.cor.toLowerCase())}</b><span>Tamanho ${esc(l.tam)} · ${brlP(l.tipo)} cada</span>${out(l.cor,l.tipo,l.tam)?'<em>Esgotou: tire este item</em>':''}</div><div class="r"><strong>${ready?brl(l.q*preco(l.tipo)):'R$ …'}</strong><span class="mini"><button type="button" data-m="${i}" aria-label="Tirar uma">−</button><output>${l.q}</output><button type="button" data-p="${i}" aria-label="Pôr mais uma">+</button></span></div></li>`).join(''):'<li class="empty">Nenhuma regata ainda. Monte a sua ao lado e toque em “Adicionar ao pedido”. Dá pra misturar cores, tipos e tamanhos.</li>';
  $('barTxt').textContent=`${n===1?'1 peça':n+' peças'} · ${ready?brl(tot):'R$ …'}`;
  document.body.classList.toggle('hasbar',n>0);$('bar').classList.toggle('hide',n===0||!$('pagar').classList.contains('hide'));
  save();
@@ -470,6 +462,7 @@ function renderCart(){
 $('optTipo').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;sel.tipo=b.dataset.t;sel.old='';sel.sug='';if(!tipoOf(sel.tipo).tams.some(z=>z[0]===sel.tam))sel.tam='';renderOpts()};
 $('optCor').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const tam=sel.tam;sel.cor=b.dataset.c;$('toast').textContent='';renderOpts();
  if(tam&&!sel.tam){$('toast').style.color='var(--err)';$('toast').textContent=`O tamanho ${tam} está esgotado na cor ${sel.cor.toLowerCase()}. Escolha outro.`}};
+$('optLado').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;sel.lado=b.dataset.l;renderOpts()};
 $('optTam').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;sel.tam=b.dataset.z;$('toast').textContent='';renderOpts()};
 const md=$('medidas');
 $('abrirMed').onclick=()=>{renderOpts();md.showModal()};
@@ -515,7 +508,7 @@ $('form').addEventListener('submit',async e=>{
  if(!ready){$('formErr').textContent='Carregando os preços, tente de novo em instantes.';return}
  const fora=cart.find(l=>out(l.cor,l.tipo,l.tam));
  if(fora){$('formErr').textContent=`${tipoOf(fora.tipo).nome} ${fora.cor.toLowerCase()} ${fora.tam} esgotou. Tire esse item do pedido para continuar.`;return}
- if(!cart.length){$('formErr').textContent='Adicione pelo menos uma camisa ao pedido.';return}
+ if(!cart.length){$('formErr').textContent='Adicione pelo menos uma regata ao pedido.';return}
  if(document.querySelector('.f.bad')){document.querySelector('.f.bad input').focus();return}
  const b=$('btnSend');b.disabled=true;b.textContent='Enviando…';
  try{
@@ -572,6 +565,7 @@ $('btnUp').onclick=()=>{
  r.readAsDataURL(file)};
 async function atualizaEstoque(){if(!API)return;try{const j=await(await fetch(API+'?action=config')).json();if(j&&j.precos){Object.assign(CFG,j);renderOpts();renderCart()}}catch(e){}}
 $('btnNovo').onclick=()=>{atualizaEstoque();order=null;file=null;$('pagar').classList.add('hide');$('loja').classList.remove('hide');$('upCard').classList.remove('hide');$('doneCard').classList.add('hide');$('prev').classList.add('hide');$('btnUp').disabled=true;$('btnUp').textContent='Enviar comprovante';$('file').value='';renderCart();window.scrollTo({top:0})};
+for(const c of CORES)for(const l of['frente','costas'])new Image().src=foto(c.id,l); // já deixa as trocas prontas
 function boot(){
  if(CFG.aviso){$('aviso').textContent=CFG.aviso;$('aviso').classList.remove('hide')}
  if(digits(CFG.whats).length>=10&&!$('ftWhats').firstChild){const a=document.createElement('a');a.href='https://wa.me/55'+digits(CFG.whats).replace(/^55(?=\d{10,11}$)/,'');a.textContent='Dúvidas? Chame no WhatsApp';a.style.color='var(--leaf)';a.target='_blank';a.rel='noopener';$('ftWhats').appendChild(a)}
