@@ -184,9 +184,9 @@ form.contato .err:not(:empty){margin-top:0}
 .pix .cc{font:500 13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:#fff;border:1px dashed #b9ad92;border-radius:8px;padding:8px;max-height:84px;overflow:auto}
 .pix .btns{display:flex;flex-wrap:wrap;gap:8px}
 .pix .btn{min-height:44px;font-size:15px}
-#qr{display:flex;justify-content:center;background:#fff;border-radius:10px;padding:12px;min-height:0}
+#qr{display:flex;justify-content:center;background:#fff;border-radius:10px;padding:0;min-height:0}
 #qr:empty{display:none}
-#qr img,#qr canvas{width:200px;height:200px}
+#qr img{width:min(100%,280px);height:auto;aspect-ratio:1}
 .steps{margin:0;padding-left:22px}
 .steps li{margin-bottom:6px}
 .drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:center;cursor:pointer;background:var(--soft)}
@@ -523,18 +523,27 @@ const tlv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
 const plain=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase().trim();
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function pixKey(k){k=String(k).trim();if(k.includes('@'))return k.toLowerCase();if(/^\+/.test(k))return '+'+digits(k);if(/^[\d.\-\/ ]+$/.test(k))return digits(k);return k}
-function brcode(key,valor,txid){
- const p=tlv('00','01')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',key))+tlv('52','0000')+tlv('53','986')+tlv('54',valor.toFixed(2))+tlv('58','BR')+tlv('59',plain(CFG.nome).slice(0,25)||'SAMBA DA ARVORE')+tlv('60',plain(CFG.cidade).slice(0,15)||'SAO PAULO')+tlv('62',tlv('05',(plain(txid).replace(/ /g,'')||'SDA').slice(0,25)))+'6304';
+// Identificador '***': alguns bancos recusam QR estático com identificador que não foi gerado por eles.
+function brcode(key,valor){
+ const p=tlv('00','01')+tlv('01','11')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',key))+tlv('52','0000')+tlv('53','986')+tlv('54',valor.toFixed(2))+tlv('58','BR')+tlv('59',plain(CFG.nome).slice(0,25)||'SAMBA DA ARVORE')+tlv('60',plain(CFG.cidade).slice(0,15)||'SAO PAULO')+tlv('62',tlv('05','***'))+'6304';
  return p+crc16(p)}
 const keyOk=()=>CFG.pix&&!/COLOQUE/i.test(CFG.pix);
+// Módulos de tamanho inteiro e margem branca de 4 módulos: sem isso a câmera do banco falha na leitura.
+function desenhaQr(el,txt){
+ const m=new QRCode(document.createElement('div'),{text:txt,width:100,height:100,correctLevel:QRCode.CorrectLevel.M})._oQRCode,n=m.getModuleCount(),px=10,mg=4;
+ const c=document.createElement('canvas');c.width=c.height=(n+mg*2)*px;
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m.isDark(y,x))g.fillRect((x+mg)*px,(y+mg)*px,px,px);
+ const im=new Image();im.alt='QR Code do PIX';im.src=c.toDataURL('image/png');el.innerHTML='';el.appendChild(im);
+}
 function showPay(){
  $('loja').classList.add('hide');$('pagar').classList.remove('hide');$('bar').classList.add('hide');
  $('pId').textContent=order.id;$('pTot').textContent=brl(order.total);
  $('pKey').textContent=CFG.pix;
  $('pRes').innerHTML=order.itens.map(l=>`<li><span>${l.q}× ${esc(tipoOf(l.tipo).nome)} ${esc(l.cor.toLowerCase())} ${esc(l.tam)}</span><span>${brl(l.q*preco(l.tipo))}</span></li>`).join('');
  const q=$('qr');q.innerHTML='';
- if(keyOk()){const cc=brcode(pixKey(CFG.pix),order.total,order.id);$('pCc').textContent=cc;$('ccBox').classList.remove('hide');$('cpCc').classList.remove('hide');
-  if(window.QRCode){try{new QRCode(q,{text:cc,width:400,height:400,correctLevel:QRCode.CorrectLevel.M})}catch(e){q.innerHTML=''}}}
+ if(keyOk()){const cc=brcode(pixKey(CFG.pix),Number(order.total));$('pCc').textContent=cc;$('ccBox').classList.remove('hide');$('cpCc').classList.remove('hide');
+  if(window.QRCode){try{desenhaQr(q,cc)}catch(e){q.innerHTML=''}}}
  else{$('ccBox').classList.add('hide');$('cpCc').classList.add('hide')}
  cart=[];save();window.scrollTo({top:0,behavior:'smooth'});
 }
